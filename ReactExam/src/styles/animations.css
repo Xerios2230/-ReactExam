@@ -1,0 +1,209 @@
+.weather-icon {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.weather-icon--small {
+  width: 74px;
+  height: 74px;
+}
+
+.sun {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 44px rgba(255, 200, 87, 0.62);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 58%;
+  height: 28%;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(71, 92, 86, 0.16);
+}
+
+.cloud::before,
+.cloud::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  width: 42%;
+  height: 120%;
+  left: 14%;
+  bottom: 25%;
+}
+
+.cloud::after {
+  width: 50%;
+  height: 150%;
+  right: 14%;
+  bottom: 14%;
+}
+
+.cloud-one {
+  left: 26%;
+  top: 48%;
+  animation: float 4s ease-in-out infinite;
+}
+
+.cloud-two {
+  display: none;
+  left: 14%;
+  top: 30%;
+  transform: scale(0.78);
+  opacity: 0.78;
+  animation: float 4.5s ease-in-out infinite reverse;
+}
+
+.drop {
+  display: none;
+  position: absolute;
+  top: 72%;
+  width: 5%;
+  height: 16%;
+  border-radius: 999px;
+  background: #3b91c7;
+  animation: rain 900ms linear infinite;
+}
+
+.drop-one {
+  left: 36%;
+}
+
+.drop-two {
+  left: 52%;
+  animation-delay: 150ms;
+}
+
+.drop-three {
+  left: 68%;
+  animation-delay: 300ms;
+}
+
+.bolt {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 18%;
+  height: 32%;
+  background: #f6c543;
+  clip-path: polygon(35% 0, 100% 0, 66% 42%, 100% 42%, 22% 100%, 44% 54%, 0 54%);
+  animation: flash 1.5s ease-in-out infinite;
+}
+
+.flake {
+  display: none;
+  position: absolute;
+  top: 68%;
+  color: #7db7cf;
+  font-size: 1.8rem;
+  font-weight: 900;
+  animation: snow 2s ease-in-out infinite;
+}
+
+.flake-one {
+  left: 40%;
+}
+
+.flake-two {
+  left: 62%;
+  animation-delay: 450ms;
+}
+
+.weather-icon--clear .cloud,
+.weather-icon--clear .drop,
+.weather-icon--clear .bolt,
+.weather-icon--clear .flake {
+  display: none;
+}
+
+.weather-icon--clouds .sun {
+  transform: translate(-18%, -16%) scale(0.72);
+}
+
+.weather-icon--clouds .cloud-two,
+.weather-icon--mist .cloud-two {
+  display: block;
+}
+
+.weather-icon--rain .sun,
+.weather-icon--storm .sun,
+.weather-icon--snow .sun,
+.weather-icon--mist .sun {
+  opacity: 0.35;
+  transform: scale(0.72);
+}
+
+.weather-icon--rain .drop,
+.weather-icon--storm .drop {
+  display: block;
+}
+
+.weather-icon--storm .bolt {
+  display: block;
+}
+
+.weather-icon--snow .flake {
+  display: block;
+}
+
+.weather-icon--small .drop {
+  width: 6%;
+}
+
+.weather-icon--small .flake {
+  font-size: 0.95rem;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rain {
+  to {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes snow {
+  50% {
+    transform: translateY(14px) rotate(20deg);
+  }
+}
+
+@keyframes flash {
+  50% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
